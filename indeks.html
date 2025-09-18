@@ -1,0 +1,1373 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wuzzy Praditya Prakoso - Advanced Orbital Solar Panel Research</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #ff6b6b 0%, #4ecdc4 25%, #45b7d1 50%, #96ceb4 75%, #feca57 100%);
+        }
+        
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+        }
+        
+        /* Advanced Orbital Ring System - Optimized */
+        .orbital-system {
+            position: relative;
+            width: 400px;
+            height: 400px;
+            margin: 0 auto;
+            will-change: transform;
+        }
+        
+        .earth {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(45deg, #10b981, #34d399, #6ee7b7);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            box-shadow: 0 0 40px rgba(16, 185, 129, 0.8);
+            animation: earthRotate 60s linear infinite;
+            z-index: 10;
+            will-change: transform;
+        }
+        
+        .earth::before {
+            content: '';
+            position: absolute;
+            top: 20%;
+            left: 30%;
+            width: 25px;
+            height: 15px;
+            background: #059669;
+            border-radius: 50%;
+            opacity: 0.8;
+        }
+        
+        .earth::after {
+            content: '';
+            position: absolute;
+            bottom: 25%;
+            right: 20%;
+            width: 20px;
+            height: 20px;
+            background: #047857;
+            border-radius: 50%;
+            opacity: 0.7;
+        }
+        
+        /* Satellite Ring System - Smooth Performance */
+        .satellite-ring {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            will-change: transform;
+        }
+        
+        .ring-1 { 
+            width: 200px; 
+            height: 200px; 
+            border: 2px solid rgba(251, 191, 36, 0.4);
+            animation: ringRotate1 120s linear infinite;
+        }
+        
+        .ring-2 { 
+            width: 260px; 
+            height: 260px; 
+            border: 2px solid rgba(34, 197, 94, 0.4);
+            animation: ringRotate2 150s linear infinite reverse;
+        }
+        
+        .ring-3 { 
+            width: 320px; 
+            height: 320px; 
+            border: 2px solid rgba(59, 130, 246, 0.4);
+            animation: ringRotate3 180s linear infinite;
+        }
+        
+        /* Solar Panel Satellites - Colorful */
+        .solar-satellite {
+            position: absolute;
+            width: 12px;
+            height: 6px;
+            border-radius: 2px;
+            will-change: transform, opacity;
+        }
+        
+        /* Ring 1 - Yellow/Orange Theme */
+        .ring-1 .solar-satellite {
+            background: linear-gradient(90deg, #fbbf24, #f59e0b, #d97706);
+            box-shadow: 0 0 8px rgba(251, 191, 36, 0.8);
+        }
+        
+        .ring-1 .solar-satellite::before,
+        .ring-1 .solar-satellite::after {
+            content: '';
+            position: absolute;
+            width: 3px;
+            height: 10px;
+            background: linear-gradient(45deg, #fde047, #facc15);
+            border-radius: 1px;
+            top: -2px;
+        }
+        
+        .ring-1 .solar-satellite::before { left: -4px; }
+        .ring-1 .solar-satellite::after { right: -4px; }
+        
+        /* Ring 2 - Green/Teal Theme */
+        .ring-2 .solar-satellite {
+            background: linear-gradient(90deg, #10b981, #14b8a6, #0d9488);
+            box-shadow: 0 0 8px rgba(16, 185, 129, 0.8);
+        }
+        
+        .ring-2 .solar-satellite::before,
+        .ring-2 .solar-satellite::after {
+            content: '';
+            position: absolute;
+            width: 3px;
+            height: 10px;
+            background: linear-gradient(45deg, #34d399, #6ee7b7);
+            border-radius: 1px;
+            top: -2px;
+        }
+        
+        .ring-2 .solar-satellite::before { left: -4px; }
+        .ring-2 .solar-satellite::after { right: -4px; }
+        
+        /* Ring 3 - Blue/Purple Theme */
+        .ring-3 .solar-satellite {
+            background: linear-gradient(90deg, #3b82f6, #6366f1, #8b5cf6);
+            box-shadow: 0 0 8px rgba(59, 130, 246, 0.8);
+        }
+        
+        .ring-3 .solar-satellite::before,
+        .ring-3 .solar-satellite::after {
+            content: '';
+            position: absolute;
+            width: 3px;
+            height: 10px;
+            background: linear-gradient(45deg, #60a5fa, #a78bfa);
+            border-radius: 1px;
+            top: -2px;
+        }
+        
+        .ring-3 .solar-satellite::before { left: -4px; }
+        .ring-3 .solar-satellite::after { right: -4px; }
+        
+        /* Simplified Satellite Positions - Less Lag */
+        .sat-1-1 { top: 0; left: 50%; transform: translateX(-50%); animation: satellitePulse 4s ease-in-out infinite; }
+        .sat-1-2 { top: 30%; right: 0; animation: satellitePulse 4s ease-in-out infinite 0.5s; }
+        .sat-1-3 { bottom: 0; left: 50%; transform: translateX(-50%); animation: satellitePulse 4s ease-in-out infinite 1s; }
+        .sat-1-4 { top: 30%; left: 0; animation: satellitePulse 4s ease-in-out infinite 1.5s; }
+        
+        .sat-2-1 { top: 0; left: 50%; transform: translateX(-50%); animation: satellitePulse 5s ease-in-out infinite; }
+        .sat-2-2 { top: 20%; right: 10%; animation: satellitePulse 5s ease-in-out infinite 0.8s; }
+        .sat-2-3 { top: 50%; right: 0; transform: translateY(-50%); animation: satellitePulse 5s ease-in-out infinite 1.6s; }
+        .sat-2-4 { bottom: 20%; right: 10%; animation: satellitePulse 5s ease-in-out infinite 2.4s; }
+        .sat-2-5 { bottom: 0; left: 50%; transform: translateX(-50%); animation: satellitePulse 5s ease-in-out infinite 3.2s; }
+        .sat-2-6 { bottom: 20%; left: 10%; animation: satellitePulse 5s ease-in-out infinite 4s; }
+        
+        .sat-3-1 { top: 0; left: 50%; transform: translateX(-50%); animation: satellitePulse 6s ease-in-out infinite; }
+        .sat-3-2 { top: 15%; right: 15%; animation: satellitePulse 6s ease-in-out infinite 1s; }
+        .sat-3-3 { top: 50%; right: 0; transform: translateY(-50%); animation: satellitePulse 6s ease-in-out infinite 2s; }
+        .sat-3-4 { bottom: 15%; right: 15%; animation: satellitePulse 6s ease-in-out infinite 3s; }
+        .sat-3-5 { bottom: 0; left: 50%; transform: translateX(-50%); animation: satellitePulse 6s ease-in-out infinite 4s; }
+        .sat-3-6 { bottom: 15%; left: 15%; animation: satellitePulse 6s ease-in-out infinite 5s; }
+        
+        @keyframes earthRotate {
+            from { transform: translate(-50%, -50%) rotate(0deg); }
+            to { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+        
+        @keyframes ringRotate1 {
+            from { transform: translate(-50%, -50%) rotate(0deg); }
+            to { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+        
+        @keyframes ringRotate2 {
+            from { transform: translate(-50%, -50%) rotate(0deg); }
+            to { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+        
+        @keyframes ringRotate3 {
+            from { transform: translate(-50%, -50%) rotate(0deg); }
+            to { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+        
+        @keyframes satellitePulse {
+            0%, 100% { 
+                opacity: 0.8; 
+                transform: scale(1);
+            }
+            50% { 
+                opacity: 1; 
+                transform: scale(1.3);
+            }
+        }
+        
+        .energy-beam {
+            position: absolute;
+            width: 2px;
+            height: 60px;
+            background: linear-gradient(to bottom, #fbbf24, #f59e0b, transparent);
+            animation: energyPulse 2s ease-in-out infinite;
+        }
+        
+        @keyframes energyPulse {
+            0%, 100% { opacity: 0.3; transform: scaleY(0.8); }
+            50% { opacity: 1; transform: scaleY(1.2); }
+        }
+        
+        .fade-in-up {
+            animation: fadeInUp 0.8s ease-out forwards;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .typewriter {
+            overflow: hidden;
+            border-right: 3px solid #3b82f6;
+            white-space: nowrap;
+            animation: typing 3s steps(40, end), blink-caret 0.75s step-end infinite;
+        }
+        
+        @keyframes typing {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+        
+        @keyframes blink-caret {
+            from, to { border-color: transparent; }
+            50% { border-color: #3b82f6; }
+        }
+        
+        .slide-in-left {
+            animation: slideInLeft 1s ease-out forwards;
+            opacity: 0;
+            transform: translateX(-100px);
+        }
+        
+        @keyframes slideInLeft {
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .slide-in-right {
+            animation: slideInRight 1s ease-out forwards;
+            opacity: 0;
+            transform: translateX(100px);
+        }
+        
+        @keyframes slideInRight {
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .bounce-in {
+            animation: bounceIn 1.2s ease-out forwards;
+            opacity: 0;
+            transform: scale(0.3);
+        }
+        
+        @keyframes bounceIn {
+            0% { opacity: 0; transform: scale(0.3); }
+            50% { opacity: 1; transform: scale(1.05); }
+            70% { transform: scale(0.9); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+        
+        .zoom-in {
+            animation: zoomIn 0.8s ease-out forwards;
+            opacity: 0;
+            transform: scale(0.5);
+        }
+        
+        @keyframes zoomIn {
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        
+        .rotate-in {
+            animation: rotateIn 1s ease-out forwards;
+            opacity: 0;
+            transform: rotate(-180deg) scale(0.5);
+        }
+        
+        @keyframes rotateIn {
+            to {
+                opacity: 1;
+                transform: rotate(0deg) scale(1);
+            }
+        }
+        
+        .pulse-glow {
+            animation: pulseGlow 2s ease-in-out infinite;
+        }
+        
+        @keyframes pulseGlow {
+            0%, 100% { 
+                box-shadow: 0 0 20px rgba(59, 130, 246, 0.5);
+                transform: scale(1);
+            }
+            50% { 
+                box-shadow: 0 0 40px rgba(59, 130, 246, 0.8);
+                transform: scale(1.02);
+            }
+        }
+        
+        .text-reveal {
+            animation: textReveal 1.5s ease-out forwards;
+            background: linear-gradient(90deg, transparent 0%, #fff 50%, transparent 100%);
+            background-size: 200% 100%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        @keyframes textReveal {
+            0% { background-position: -200% 0; }
+            100% { 
+                background-position: 200% 0;
+                color: inherit;
+            }
+        }
+        
+        .stagger-animation {
+            animation-delay: var(--delay, 0s);
+        }
+        
+        .mission-phase {
+            background: linear-gradient(135deg, #f3f4f6, #e5e7eb);
+            border-left: 4px solid #3b82f6;
+            transition: all 0.3s ease;
+        }
+        
+        .mission-phase:hover {
+            background: linear-gradient(135deg, #dbeafe, #bfdbfe);
+            border-left-color: #1d4ed8;
+            transform: translateX(5px);
+        }
+        
+        .progress-bar {
+            height: 8px;
+            background: linear-gradient(90deg, #10b981, #34d399, #6ee7b7);
+            border-radius: 4px;
+            animation: progressFill 3s ease-in-out infinite;
+        }
+        
+        @keyframes progressFill {
+            0%, 100% { width: 70%; }
+            50% { width: 85%; }
+        }
+        
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .glow {
+            box-shadow: 0 0 20px rgba(59, 130, 246, 0.5);
+        }
+        
+        .text-gradient {
+            background: linear-gradient(135deg, #667eea, #764ba2, #f093fb);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .timeline-btn.active {
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8) !important;
+            color: white !important;
+            box-shadow: 0 0 20px rgba(59, 130, 246, 0.5);
+        }
+        
+        .timeline-btn:not(.active):hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-white">
+    <!-- Background Music -->
+    <audio id="backgroundMusic" loop>
+        <source src="data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwhBSuBzvLZiTYIG2m98OScTgwOUarm7blmGgU7k9n1unEiBC13yO/eizEIHWq+8+OWT" type="audio/wav">
+    </audio>
+    
+    <!-- Music Control Button -->
+    <button id="musicToggle" class="fixed top-6 right-6 z-50 bg-blue-600 hover:bg-blue-700 text-white p-3 rounded-full shadow-lg transition-all duration-300 pulse-glow">
+        <svg id="musicIcon" class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M9.383 3.076A1 1 0 0110 4v12a1 1 0 01-1.707.707L4.586 13H2a1 1 0 01-1-1V8a1 1 0 011-1h2.586l3.707-3.707a1 1 0 011.09-.217zM15.657 6.343a1 1 0 011.414 0A9.972 9.972 0 0119 12a9.972 9.972 0 01-1.929 5.657 1 1 0 11-1.414-1.414A7.971 7.971 0 0017 12a7.971 7.971 0 00-1.343-4.243 1 1 0 010-1.414z" clip-rule="evenodd"></path>
+            <path fill-rule="evenodd" d="M13.828 7.172a1 1 0 011.414 0A5.983 5.983 0 0117 12a5.983 5.983 0 01-1.758 4.828 1 1 0 11-1.414-1.414A3.987 3.987 0 0015 12a3.987 3.987 0 00-1.172-2.828 1 1 0 010-1.414z" clip-rule="evenodd"></path>
+        </svg>
+    </button><script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9810d279b39981b3',t:'MTc1ODE5ODI4Ni4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+    <!-- Header -->
+    <header class="gradient-bg py-20 relative overflow-hidden">
+        <div class="absolute inset-0 bg-black/20"></div>
+        <div class="container mx-auto px-6 text-center relative z-10">
+            <div class="orbital-system mb-8">
+                <!-- Earth with continents -->
+                <div class="earth">
+                    <div class="absolute inset-3 bg-blue-500 rounded-full opacity-60"></div>
+                </div>
+                
+                <!-- Satellite Ring System -->
+                <!-- Inner Ring (4 satellites) -->
+                <div class="satellite-ring ring-1">
+                    <div class="solar-satellite sat-1-1"></div>
+                    <div class="solar-satellite sat-1-2"></div>
+                    <div class="solar-satellite sat-1-3"></div>
+                    <div class="solar-satellite sat-1-4"></div>
+                </div>
+                
+                <!-- Middle Ring (6 satellites) -->
+                <div class="satellite-ring ring-2">
+                    <div class="solar-satellite sat-2-1"></div>
+                    <div class="solar-satellite sat-2-2"></div>
+                    <div class="solar-satellite sat-2-3"></div>
+                    <div class="solar-satellite sat-2-4"></div>
+                    <div class="solar-satellite sat-2-5"></div>
+                    <div class="solar-satellite sat-2-6"></div>
+                </div>
+                
+                <!-- Outer Ring (6 satellites) -->
+                <div class="satellite-ring ring-3">
+                    <div class="solar-satellite sat-3-1"></div>
+                    <div class="solar-satellite sat-3-2"></div>
+                    <div class="solar-satellite sat-3-3"></div>
+                    <div class="solar-satellite sat-3-4"></div>
+                    <div class="solar-satellite sat-3-5"></div>
+                    <div class="solar-satellite sat-3-6"></div>
+                </div>
+                
+                <!-- Energy transmission beams -->
+                <div class="energy-beam" style="top: 15%; left: 65%;"></div>
+                <div class="energy-beam" style="top: 75%; right: 15%;"></div>
+                <div class="energy-beam" style="top: 45%; left: 10%;"></div>
+                <div class="energy-beam" style="bottom: 35%; right: 60%;"></div>
+            </div>
+            
+            <h1 class="text-6xl md:text-8xl font-bold mb-8 text-gradient typewriter">Dr. Wuzzy</h1>
+            <p class="text-3xl md:text-4xl mb-6 text-blue-100 slide-in-left stagger-animation" style="--delay: 1s;">Polymath Researcher & Quantum Energy Specialist</p>
+            <p class="text-2xl text-blue-200 mb-8 slide-in-right stagger-animation" style="--delay: 1.5s;">Universitas Indonesia - Advanced Orbital Solar Panel Technology</p>
+            <div class="flex flex-wrap justify-center gap-4 mb-10">
+                <span class="bg-white/20 px-6 py-3 rounded-full text-lg bounce-in stagger-animation hover:bg-white/30 transition-all cursor-pointer" style="--delay: 2s;">🔬 Physics</span>
+                <span class="bg-white/20 px-6 py-3 rounded-full text-lg bounce-in stagger-animation hover:bg-white/30 transition-all cursor-pointer" style="--delay: 2.2s;">⚛️ Quantum Energy</span>
+                <span class="bg-white/20 px-6 py-3 rounded-full text-lg bounce-in stagger-animation hover:bg-white/30 transition-all cursor-pointer" style="--delay: 2.4s;">🌌 Astronomy</span>
+                <span class="bg-white/20 px-6 py-3 rounded-full text-lg bounce-in stagger-animation hover:bg-white/30 transition-all cursor-pointer" style="--delay: 2.6s;">🧮 Mathematics</span>
+                <span class="bg-white/20 px-6 py-3 rounded-full text-lg bounce-in stagger-animation hover:bg-white/30 transition-all cursor-pointer" style="--delay: 2.8s;">🧬 Biology</span>
+                <span class="bg-white/20 px-6 py-3 rounded-full text-lg bounce-in stagger-animation hover:bg-white/30 transition-all cursor-pointer" style="--delay: 3s;">💭 Philosophy</span>
+            </div>
+            <div class="text-xl text-blue-100 zoom-in stagger-animation" style="--delay: 3.5s;">
+                <p class="font-semibold mb-2">Multilingual Expertise:</p>
+                <p class="text-lg">🇺🇸 English • 🇮🇩 Indonesian • 🇷🇺 Russian • 🇯🇵 Japanese • 🇰🇷 Korean • 🇫🇷 French • 🇩🇪 German • 🇳🇱 Dutch • 🇪🇸 Spanish • 🇸🇦 Arabic</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mission Overview -->
+    <section class="py-20 bg-gradient-to-br from-orange-500 via-pink-500 to-purple-600">
+        <div class="container mx-auto px-6">
+            <h2 class="text-5xl md:text-6xl font-bold text-center mb-20 text-gradient text-reveal">🚀 Orbital Solar Panel Mission Overview</h2>
+            
+            <div class="grid lg:grid-cols-2 gap-12 items-center mb-16">
+                <div class="slide-in-left">
+                    <h3 class="text-4xl font-bold mb-8 text-cyan-400 pulse-glow">🚀 Mission Rationale</h3>
+                    <div class="space-y-6 text-xl text-gray-300">
+                        <p class="fade-in-up stagger-animation" style="--delay: 0.2s;"><strong class="text-yellow-400 text-2xl">Energy Crisis Solution:</strong> With global energy demand projected to increase by 56% by 2040, traditional renewable sources face limitations due to weather dependency and land constraints.</p>
+                        <p class="fade-in-up stagger-animation" style="--delay: 0.4s;"><strong class="text-green-400 text-2xl">Space Advantage:</strong> Orbital solar panels receive 8-10 times more solar energy than Earth-based systems, operating 24/7 without atmospheric interference.</p>
+                        <p class="fade-in-up stagger-animation" style="--delay: 0.6s;"><strong class="text-blue-400 text-2xl">Quantum Efficiency:</strong> Utilizing quantum dot technology and perovskite materials to achieve >45% efficiency compared to 20-22% terrestrial panels.</p>
+                        <p class="fade-in-up stagger-animation" style="--delay: 0.8s;"><strong class="text-purple-400 text-2xl">Philosophical Impact:</strong> Represents humanity's transition to Type I civilization on Kardashev Scale, harnessing stellar energy at planetary scale.</p>
+                    </div>
+                </div>
+                
+                <div class="bg-gradient-to-br from-blue-600/20 to-purple-600/20 rounded-3xl p-10 glow slide-in-right">
+                    <h4 class="text-3xl font-bold mb-8 text-center text-cyan-300 rotate-in">⚡ Technical Specifications</h4>
+                    <div class="grid grid-cols-2 gap-6 text-lg">
+                        <div class="bg-white/10 rounded-xl p-6 bounce-in stagger-animation hover:bg-white/20 transition-all" style="--delay: 0.2s;">
+                            <div class="text-yellow-400 font-bold text-lg">Power Output</div>
+                            <div class="text-4xl font-bold">2.5 GW</div>
+                            <div class="text-gray-400 text-lg">per satellite</div>
+                        </div>
+                        <div class="bg-white/10 rounded-xl p-6 bounce-in stagger-animation hover:bg-white/20 transition-all" style="--delay: 0.4s;">
+                            <div class="text-green-400 font-bold text-lg">Efficiency</div>
+                            <div class="text-4xl font-bold">47.3%</div>
+                            <div class="text-gray-400 text-lg">quantum enhanced</div>
+                        </div>
+                        <div class="bg-white/10 rounded-xl p-6 bounce-in stagger-animation hover:bg-white/20 transition-all" style="--delay: 0.6s;">
+                            <div class="text-blue-400 font-bold text-lg">Orbital Altitude</div>
+                            <div class="text-4xl font-bold">35,786</div>
+                            <div class="text-gray-400 text-lg">km (GEO)</div>
+                        </div>
+                        <div class="bg-white/10 rounded-xl p-6 bounce-in stagger-animation hover:bg-white/20 transition-all" style="--delay: 0.8s;">
+                            <div class="text-purple-400 font-bold text-lg">Lifespan</div>
+                            <div class="text-4xl font-bold">25+</div>
+                            <div class="text-gray-400 text-lg">years</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission Phases -->
+    <section class="py-20 bg-gradient-to-br from-teal-600 via-green-600 to-blue-600">
+        <div class="container mx-auto px-6">
+            <h2 class="text-5xl md:text-6xl font-bold text-center mb-20 text-gradient text-reveal">🚀 Mission Development Timeline</h2>
+            
+            <!-- Interactive Timeline Controls -->
+            <div class="flex justify-center mb-16">
+                <div class="bg-gradient-to-r from-blue-600/20 to-purple-600/20 rounded-full p-2 backdrop-blur-sm">
+                    <button class="timeline-btn active px-8 py-4 rounded-full text-lg font-bold transition-all duration-300 bg-blue-600 text-white" data-phase="1">
+                        Phase 1: R&D
+                    </button>
+                    <button class="timeline-btn px-8 py-4 rounded-full text-lg font-bold transition-all duration-300 hover:bg-green-600/50" data-phase="2">
+                        Phase 2: Testing
+                    </button>
+                    <button class="timeline-btn px-8 py-4 rounded-full text-lg font-bold transition-all duration-300 hover:bg-purple-600/50" data-phase="3">
+                        Phase 3: Deployment
+                    </button>
+                </div>
+            </div>
+
+            <!-- Live Mission Metrics -->
+            <div class="grid md:grid-cols-3 gap-8 mb-16">
+                <div class="bg-gradient-to-br from-blue-600/20 to-cyan-600/20 rounded-2xl p-8 text-center pulse-glow">
+                    <div class="text-4xl mb-4">📊</div>
+                    <h3 class="text-2xl font-bold text-blue-400 mb-2">Research Progress</h3>
+                    <div id="researchProgress" class="text-5xl font-bold text-yellow-400">73%</div>
+                    <p class="text-gray-300 mt-2">Current Phase Completion</p>
+                </div>
+                <div class="bg-gradient-to-br from-green-600/20 to-emerald-600/20 rounded-2xl p-8 text-center pulse-glow">
+                    <div class="text-4xl mb-4">💰</div>
+                    <h3 class="text-2xl font-bold text-green-400 mb-2">Funding Secured</h3>
+                    <div id="fundingSecured" class="text-5xl font-bold text-yellow-400">$2.3B</div>
+                    <p class="text-gray-300 mt-2">Phase 1 Investment</p>
+                </div>
+                <div class="bg-gradient-to-br from-purple-600/20 to-pink-600/20 rounded-2xl p-8 text-center pulse-glow">
+                    <div class="text-4xl mb-4">🤝</div>
+                    <h3 class="text-2xl font-bold text-purple-400 mb-2">Active Partners</h3>
+                    <div id="partnersCount" class="text-5xl font-bold text-yellow-400">12</div>
+                    <p class="text-gray-300 mt-2">Global Collaborations</p>
+                </div>
+            </div>
+            
+            <!-- Animated Timeline Phases -->
+            <div class="space-y-12">
+                <!-- Phase 1 -->
+                <div class="timeline-phase phase-card relative" data-phase="1">
+                    <div class="absolute left-0 top-0 w-2 h-full bg-gradient-to-b from-blue-500 to-cyan-500 rounded-full"></div>
+                    <div class="ml-8 bg-gradient-to-br from-blue-900/40 to-cyan-900/40 rounded-2xl p-8 border border-blue-500/30 transition-all duration-500">
+                        <div class="flex items-center justify-between mb-6">
+                            <h3 class="text-3xl font-bold text-blue-400 flex items-center">
+                                <span class="text-5xl mr-4">🔬</span>
+                                Phase 1: Research & Development (2024-2026)
+                            </h3>
+                            <div class="flex items-center space-x-4">
+                                <span class="bg-blue-500 text-white px-6 py-3 rounded-full text-lg font-bold pulse-glow">ACTIVE</span>
+                                <div class="w-16 h-16 rounded-full bg-gradient-to-r from-blue-500 to-cyan-500 flex items-center justify-center text-2xl font-bold">1</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Animated Progress Bar -->
+                        <div class="mb-8">
+                            <div class="flex justify-between text-sm text-gray-300 mb-2">
+                                <span>Phase Progress</span>
+                                <span>73%</span>
+                            </div>
+                            <div class="w-full bg-gray-700 rounded-full h-4">
+                                <div class="bg-gradient-to-r from-blue-500 to-cyan-500 h-4 rounded-full progress-bar" style="width: 73%;"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="grid md:grid-cols-3 gap-8">
+                            <div class="bg-white/10 rounded-xl p-6 hover:bg-white/20 transition-all duration-300">
+                                <h4 class="font-bold text-yellow-400 mb-4 text-xl flex items-center">
+                                    <span class="text-2xl mr-2">🧪</span>
+                                    Materials Science
+                                </h4>
+                                <ul class="text-lg text-gray-300 space-y-2">
+                                    <li class="flex items-center"><span class="text-green-400 mr-2">✓</span> Perovskite-Silicon tandem cells</li>
+                                    <li class="flex items-center"><span class="text-green-400 mr-2">✓</span> Quantum dot integration</li>
+                                    <li class="flex items-center"><span class="text-yellow-400 mr-2">⚠</span> Radiation-resistant polymers</li>
+                                    <li class="flex items-center"><span class="text-gray-400 mr-2">○</span> Self-healing materials</li>
+                                </ul>
+                            </div>
+                            <div class="bg-white/10 rounded-xl p-6 hover:bg-white/20 transition-all duration-300">
+                                <h4 class="font-bold text-green-400 mb-4 text-xl flex items-center">
+                                    <span class="text-2xl mr-2">⚡</span>
+                                    Power Systems
+                                </h4>
+                                <ul class="text-lg text-gray-300 space-y-2">
+                                    <li class="flex items-center"><span class="text-green-400 mr-2">✓</span> Wireless power transmission</li>
+                                    <li class="flex items-center"><span class="text-yellow-400 mr-2">⚠</span> Microwave beam forming</li>
+                                    <li class="flex items-center"><span class="text-yellow-400 mr-2">⚠</span> Rectenna array design</li>
+                                    <li class="flex items-center"><span class="text-gray-400 mr-2">○</span> Power conversion efficiency</li>
+                                </ul>
+                            </div>
+                            <div class="bg-white/10 rounded-xl p-6 hover:bg-white/20 transition-all duration-300">
+                                <h4 class="font-bold text-purple-400 mb-4 text-xl flex items-center">
+                                    <span class="text-2xl mr-2">🛰️</span>
+                                    Orbital Mechanics
+                                </h4>
+                                <ul class="text-lg text-gray-300 space-y-2">
+                                    <li class="flex items-center"><span class="text-green-400 mr-2">✓</span> Station-keeping algorithms</li>
+                                    <li class="flex items-center"><span class="text-green-400 mr-2">✓</span> Debris avoidance systems</li>
+                                    <li class="flex items-center"><span class="text-yellow-400 mr-2">⚠</span> Attitude control optimization</li>
+                                    <li class="flex items-center"><span class="text-gray-400 mr-2">○</span> Constellation management</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Phase 2 -->
+                <div class="timeline-phase phase-card relative" data-phase="2">
+                    <div class="absolute left-0 top-0 w-2 h-full bg-gradient-to-b from-green-500 to-emerald-500 rounded-full opacity-50"></div>
+                    <div class="ml-8 bg-gradient-to-br from-green-900/40 to-emerald-900/40 rounded-2xl p-8 border border-green-500/30 transition-all duration-500">
+                        <div class="flex items-center justify-between mb-6">
+                            <h3 class="text-3xl font-bold text-green-400 flex items-center">
+                                <span class="text-5xl mr-4">🚀</span>
+                                Phase 2: Prototype & Testing (2026-2028)
+                            </h3>
+                            <div class="flex items-center space-x-4">
+                                <span class="bg-gray-600 text-white px-6 py-3 rounded-full text-lg font-bold">PLANNED</span>
+                                <div class="w-16 h-16 rounded-full bg-gradient-to-r from-green-500 to-emerald-500 flex items-center justify-center text-2xl font-bold opacity-50">2</div>
+                            </div>
+                        </div>
+                        
+                        <div class="grid md:grid-cols-2 gap-8">
+                            <div class="bg-white/10 rounded-xl p-8 hover:bg-white/20 transition-all duration-300">
+                                <h4 class="font-bold text-cyan-400 mb-4 text-2xl flex items-center">
+                                    <span class="text-3xl mr-3">🧪</span>
+                                    Ground Testing
+                                </h4>
+                                <p class="text-lg text-gray-300 leading-relaxed">Comprehensive testing of all subsystems in simulated space conditions, including thermal cycling, radiation exposure, and vacuum testing. Advanced materials will undergo rigorous stress testing.</p>
+                                <div class="mt-4 flex flex-wrap gap-2">
+                                    <span class="bg-cyan-500/20 px-3 py-1 rounded-full text-sm">Thermal Testing</span>
+                                    <span class="bg-cyan-500/20 px-3 py-1 rounded-full text-sm">Radiation Simulation</span>
+                                    <span class="bg-cyan-500/20 px-3 py-1 rounded-full text-sm">Vacuum Chamber</span>
+                                </div>
+                            </div>
+                            <div class="bg-white/10 rounded-xl p-8 hover:bg-white/20 transition-all duration-300">
+                                <h4 class="font-bold text-orange-400 mb-4 text-2xl flex items-center">
+                                    <span class="text-3xl mr-3">🛰️</span>
+                                    CubeSat Demonstration
+                                </h4>
+                                <p class="text-lg text-gray-300 leading-relaxed">Deploy 6U CubeSat with miniaturized SBSP technology to validate power transmission and orbital operations. Real-world space environment testing.</p>
+                                <div class="mt-4 flex flex-wrap gap-2">
+                                    <span class="bg-orange-500/20 px-3 py-1 rounded-full text-sm">Orbital Deployment</span>
+                                    <span class="bg-orange-500/20 px-3 py-1 rounded-full text-sm">Power Transmission</span>
+                                    <span class="bg-orange-500/20 px-3 py-1 rounded-full text-sm">Data Collection</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Phase 3 -->
+                <div class="timeline-phase phase-card relative" data-phase="3">
+                    <div class="absolute left-0 top-0 w-2 h-full bg-gradient-to-b from-purple-500 to-pink-500 rounded-full opacity-30"></div>
+                    <div class="ml-8 bg-gradient-to-br from-purple-900/40 to-pink-900/40 rounded-2xl p-8 border border-purple-500/30 transition-all duration-500">
+                        <div class="flex items-center justify-between mb-6">
+                            <h3 class="text-3xl font-bold text-purple-400 flex items-center">
+                                <span class="text-5xl mr-4">🌌</span>
+                                Phase 3: Commercial Deployment (2028-2035)
+                            </h3>
+                            <div class="flex items-center space-x-4">
+                                <span class="bg-gray-700 text-gray-300 px-6 py-3 rounded-full text-lg font-bold">FUTURE</span>
+                                <div class="w-16 h-16 rounded-full bg-gradient-to-r from-purple-500 to-pink-500 flex items-center justify-center text-2xl font-bold opacity-30">3</div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white/10 rounded-xl p-8">
+                            <div class="grid md:grid-cols-2 gap-8 items-center">
+                                <div>
+                                    <h4 class="text-2xl font-bold text-yellow-400 mb-4">🚀 Full Constellation Deployment</h4>
+                                    <p class="text-lg text-gray-300 leading-relaxed mb-6">
+                                        Full-scale constellation deployment with 144 satellites providing 360 GW of clean energy globally, 
+                                        equivalent to 180 nuclear power plants. Revolutionary transformation of global energy infrastructure.
+                                    </p>
+                                    <div class="grid grid-cols-2 gap-4">
+                                        <div class="text-center">
+                                            <div class="text-3xl font-bold text-yellow-400">144</div>
+                                            <div class="text-sm text-gray-400">Satellites</div>
+                                        </div>
+                                        <div class="text-center">
+                                            <div class="text-3xl font-bold text-green-400">360 GW</div>
+                                            <div class="text-sm text-gray-400">Total Power</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="relative">
+                                    <!-- Mini orbital animation for Phase 3 -->
+                                    <div class="w-48 h-48 mx-auto relative">
+                                        <div class="absolute inset-0 border-2 border-dashed border-purple-400/30 rounded-full"></div>
+                                        <div class="absolute top-1/2 left-1/2 w-12 h-12 bg-gradient-to-r from-green-400 to-blue-500 rounded-full transform -translate-x-1/2 -translate-y-1/2"></div>
+                                        <div class="absolute top-0 left-1/2 w-3 h-3 bg-purple-400 rounded-full transform -translate-x-1/2 animate-pulse"></div>
+                                        <div class="absolute bottom-0 left-1/2 w-3 h-3 bg-pink-400 rounded-full transform -translate-x-1/2 animate-pulse" style="animation-delay: 0.5s;"></div>
+                                        <div class="absolute top-1/2 left-0 w-3 h-3 bg-yellow-400 rounded-full transform -translate-y-1/2 animate-pulse" style="animation-delay: 1s;"></div>
+                                        <div class="absolute top-1/2 right-0 w-3 h-3 bg-cyan-400 rounded-full transform -translate-y-1/2 animate-pulse" style="animation-delay: 1.5s;"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Comparative Analysis -->
+    <section class="py-20 bg-gradient-to-br from-yellow-500 via-red-500 to-pink-600">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl font-bold text-center mb-16 text-gradient">Comparative Energy Analysis</h2>
+            
+            <div class="grid lg:grid-cols-2 gap-12">
+                <div class="bg-white/10 rounded-3xl p-8 backdrop-blur-sm">
+                    <h3 class="text-2xl font-bold mb-6 text-center text-cyan-300">Energy Output Comparison</h3>
+                    <canvas id="energyChart" width="400" height="300"></canvas>
+                </div>
+                
+                <div class="bg-white/10 rounded-3xl p-8 backdrop-blur-sm">
+                    <h3 class="text-2xl font-bold mb-6 text-center text-green-300">Cost Analysis ($/MWh)</h3>
+                    <canvas id="costChart" width="400" height="300"></canvas>
+                </div>
+            </div>
+            
+            <div class="mt-16 grid md:grid-cols-3 gap-8">
+                <div class="bg-gradient-to-br from-green-600/20 to-emerald-600/20 rounded-xl p-6 card-hover">
+                    <h4 class="text-xl font-bold text-green-400 mb-4">🌱 Environmental Impact</h4>
+                    <ul class="text-sm text-gray-300 space-y-2">
+                        <li>• Zero carbon emissions during operation</li>
+                        <li>• No land use requirements</li>
+                        <li>• Minimal wildlife disruption</li>
+                        <li>• Reduces space debris through active removal</li>
+                        <li>• 50-year carbon payback period</li>
+                    </ul>
+                </div>
+                
+                <div class="bg-gradient-to-br from-blue-600/20 to-cyan-600/20 rounded-xl p-6 card-hover">
+                    <h4 class="text-xl font-bold text-blue-400 mb-4">⚡ Technical Advantages</h4>
+                    <ul class="text-sm text-gray-300 space-y-2">
+                        <li>• 8-10x higher energy density</li>
+                        <li>• 24/7 continuous operation</li>
+                        <li>• Weather-independent generation</li>
+                        <li>• Scalable constellation architecture</li>
+                        <li>• Global energy distribution capability</li>
+                    </ul>
+                </div>
+                
+                <div class="bg-gradient-to-br from-purple-600/20 to-pink-600/20 rounded-xl p-6 card-hover">
+                    <h4 class="text-xl font-bold text-purple-400 mb-4">💰 Economic Benefits</h4>
+                    <ul class="text-sm text-gray-300 space-y-2">
+                        <li>• $0.02/kWh operational cost</li>
+                        <li>• 25+ year operational lifespan</li>
+                        <li>• Minimal maintenance requirements</li>
+                        <li>• Job creation in aerospace sector</li>
+                        <li>• Energy independence for nations</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Investment & Partnerships -->
+    <section class="py-20 bg-gradient-to-br from-indigo-600 via-purple-600 to-pink-600">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl font-bold text-center mb-16 text-gradient">Investment & Strategic Partnerships</h2>
+            
+            <div class="grid lg:grid-cols-2 gap-12 mb-16">
+                <div class="bg-gradient-to-br from-yellow-600/20 to-orange-600/20 rounded-3xl p-8">
+                    <h3 class="text-3xl font-bold mb-8 text-yellow-400">💰 Investment Requirements</h3>
+                    <div class="space-y-6">
+                        <div class="flex justify-between items-center border-b border-gray-600 pb-4">
+                            <span class="text-lg">Phase 1 R&D</span>
+                            <span class="text-2xl font-bold text-green-400">$2.5B</span>
+                        </div>
+                        <div class="flex justify-between items-center border-b border-gray-600 pb-4">
+                            <span class="text-lg">Phase 2 Prototyping</span>
+                            <span class="text-2xl font-bold text-blue-400">$8.7B</span>
+                        </div>
+                        <div class="flex justify-between items-center border-b border-gray-600 pb-4">
+                            <span class="text-lg">Phase 3 Deployment</span>
+                            <span class="text-2xl font-bold text-purple-400">$125B</span>
+                        </div>
+                        <div class="flex justify-between items-center pt-4">
+                            <span class="text-xl font-bold">Total Investment</span>
+                            <span class="text-3xl font-bold text-yellow-400">$136.2B</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-gradient-to-br from-blue-600/20 to-indigo-600/20 rounded-3xl p-8">
+                    <h3 class="text-3xl font-bold mb-8 text-blue-400">🤝 Strategic Partners</h3>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-white/10 rounded-lg p-4 text-center">
+                            <div class="text-2xl mb-2">🚀</div>
+                            <div class="font-bold text-sm">SpaceX</div>
+                            <div class="text-xs text-gray-400">Launch Services</div>
+                        </div>
+                        <div class="bg-white/10 rounded-lg p-4 text-center">
+                            <div class="text-2xl mb-2">🛰️</div>
+                            <div class="font-bold text-sm">NASA</div>
+                            <div class="text-xs text-gray-400">Technical Expertise</div>
+                        </div>
+                        <div class="bg-white/10 rounded-lg p-4 text-center">
+                            <div class="text-2xl mb-2">⚡</div>
+                            <div class="font-bold text-sm">Tesla Energy</div>
+                            <div class="text-xs text-gray-400">Ground Systems</div>
+                        </div>
+                        <div class="bg-white/10 rounded-lg p-4 text-center">
+                            <div class="text-2xl mb-2">🏭</div>
+                            <div class="font-bold text-sm">Mitsubishi Heavy</div>
+                            <div class="text-xs text-gray-400">Manufacturing</div>
+                        </div>
+                        <div class="bg-white/10 rounded-lg p-4 text-center">
+                            <div class="text-2xl mb-2">🔬</div>
+                            <div class="font-bold text-sm">MIT</div>
+                            <div class="text-xs text-gray-400">Research Partner</div>
+                        </div>
+                        <div class="bg-white/10 rounded-lg p-4 text-center">
+                            <div class="text-2xl mb-2">💎</div>
+                            <div class="font-bold text-sm">Google X</div>
+                            <div class="text-xs text-gray-400">AI & Automation</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-gradient-to-r from-green-600/20 to-teal-600/20 rounded-3xl p-8">
+                <h3 class="text-3xl font-bold mb-6 text-center text-green-400">🌍 Global Impact Projections</h3>
+                <div class="grid md:grid-cols-4 gap-6 text-center">
+                    <div class="floating">
+                        <div class="text-4xl font-bold text-yellow-400">360 GW</div>
+                        <div class="text-sm text-gray-300">Total Power Generation</div>
+                    </div>
+                    <div class="floating" style="animation-delay: 0.5s;">
+                        <div class="text-4xl font-bold text-green-400">2.8 Gt</div>
+                        <div class="text-sm text-gray-300">CO₂ Reduction/Year</div>
+                    </div>
+                    <div class="floating" style="animation-delay: 1s;">
+                        <div class="text-4xl font-bold text-blue-400">2.5B</div>
+                        <div class="text-sm text-gray-300">People Powered</div>
+                    </div>
+                    <div class="floating" style="animation-delay: 1.5s;">
+                        <div class="text-4xl font-bold text-purple-400">$2.1T</div>
+                        <div class="text-sm text-gray-300">Economic Value</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Future Vision -->
+    <section class="py-20 bg-gradient-to-br from-cyan-500 via-blue-500 to-indigo-600">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-5xl font-bold mb-8 text-gradient">Future Vision & Legacy</h2>
+            <p class="text-xl text-gray-300 mb-12 max-w-4xl mx-auto">
+                This orbital solar panel constellation represents more than just an energy solution—it's humanity's first step toward becoming a true spacefaring civilization. By harnessing the infinite power of our star, we unlock the potential for unlimited clean energy, space colonization, and the preservation of Earth's environment for future generations.
+            </p>
+            
+            <div class="grid md:grid-cols-3 gap-8 mb-16">
+                <div class="bg-white/10 rounded-2xl p-8 card-hover backdrop-blur-sm">
+                    <div class="text-5xl mb-4">🌌</div>
+                    <h3 class="text-2xl font-bold mb-4 text-cyan-400">Kardashev Type I</h3>
+                    <p class="text-gray-300">Achieving planetary-scale energy utilization, marking humanity's transition to a Type I civilization on the Kardashev Scale.</p>
+                </div>
+                
+                <div class="bg-white/10 rounded-2xl p-8 card-hover backdrop-blur-sm">
+                    <div class="text-5xl mb-4">🚀</div>
+                    <h3 class="text-2xl font-bold mb-4 text-green-400">Space Industrialization</h3>
+                    <p class="text-gray-300">Enabling large-scale space manufacturing, asteroid mining, and lunar/Mars colonization through abundant orbital energy.</p>
+                </div>
+                
+                <div class="bg-white/10 rounded-2xl p-8 card-hover backdrop-blur-sm">
+                    <div class="text-5xl mb-4">🌍</div>
+                    <h3 class="text-2xl font-bold mb-4 text-purple-400">Earth Restoration</h3>
+                    <p class="text-gray-300">Powering massive carbon capture, ocean cleanup, and ecosystem restoration projects to heal our planet.</p>
+                </div>
+            </div>
+            
+            <div class="bg-gradient-to-r from-blue-600/20 to-purple-600/20 rounded-3xl p-12 backdrop-blur-sm">
+                <h3 class="text-3xl font-bold mb-6 text-yellow-400">Ready for Academic Defense</h3>
+                <p class="text-lg text-gray-300 mb-8">
+                    As a polymath researcher with expertise spanning physics, quantum mechanics, astronomy, and philosophy, I am prepared to defend this revolutionary concept before the distinguished faculty of Universitas Indonesia. This research represents the convergence of multiple scientific disciplines toward a singular goal: securing humanity's energy future.
+                </p>
+                <div class="inline-flex items-center bg-gradient-to-r from-yellow-500 to-orange-500 text-black px-8 py-4 rounded-full font-bold text-lg">
+                    <span class="mr-3">🎓</span>
+                    Thesis Defense Ready - Orbital Solar Panel Revolution
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Form -->
+    <section class="py-20 bg-gradient-to-br from-emerald-600 via-teal-600 to-cyan-600">
+        <div class="container mx-auto px-6">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-5xl font-bold text-center mb-8 text-white">💌 Kirim Saran & Masukan</h2>
+                <p class="text-xl text-center text-white/90 mb-12">Punya ide atau saran untuk penelitian orbital solar panel ini? Kirim pesan langsung ke email saya!</p>
+                
+                <div class="bg-white/10 backdrop-blur-sm rounded-3xl p-8 border border-white/20">
+                    <form id="contactForm" class="space-y-6">
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-white font-bold mb-2">📝 Nama Lengkap</label>
+                                <input type="text" id="senderName" required class="w-full px-4 py-3 rounded-xl bg-white/20 border border-white/30 text-white placeholder-white/70 focus:outline-none focus:ring-2 focus:ring-yellow-400" placeholder="Masukkan nama Anda">
+                            </div>
+                            <div>
+                                <label class="block text-white font-bold mb-2">📧 Email Anda</label>
+                                <input type="email" id="senderEmail" required class="w-full px-4 py-3 rounded-xl bg-white/20 border border-white/30 text-white placeholder-white/70 focus:outline-none focus:ring-2 focus:ring-yellow-400" placeholder="email@example.com">
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-white font-bold mb-2">🎯 Kategori Saran</label>
+                            <select id="category" required class="w-full px-4 py-3 rounded-xl bg-white/20 border border-white/30 text-white focus:outline-none focus:ring-2 focus:ring-yellow-400">
+                                <option value="">Pilih kategori...</option>
+                                <option value="Technical">🔬 Saran Teknis</option>
+                                <option value="Research">📚 Metodologi Penelitian</option>
+                                <option value="Design">🎨 Desain & Visualisasi</option>
+                                <option value="Collaboration">🤝 Kolaborasi</option>
+                                <option value="Other">💡 Lainnya</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-white font-bold mb-2">💭 Pesan & Saran</label>
+                            <textarea id="message" required rows="6" class="w-full px-4 py-3 rounded-xl bg-white/20 border border-white/30 text-white placeholder-white/70 focus:outline-none focus:ring-2 focus:ring-yellow-400 resize-none" placeholder="Tulis saran, kritik, atau ide Anda untuk penelitian orbital solar panel ini..."></textarea>
+                        </div>
+                        
+                        <div class="text-center">
+                            <button type="submit" class="bg-gradient-to-r from-yellow-400 to-orange-500 text-black font-bold px-12 py-4 rounded-full text-xl hover:from-yellow-300 hover:to-orange-400 transform hover:scale-105 transition-all duration-300 shadow-lg">
+                                🚀 Kirim Pesan ke amardzakywenas04@gmail.com
+                            </button>
+                        </div>
+                        
+                        <div id="formStatus" class="text-center text-lg font-bold hidden"></div>
+                    </form>
+                </div>
+                
+                <div class="mt-12 text-center">
+                    <div class="bg-white/10 rounded-2xl p-6 backdrop-blur-sm">
+                        <h3 class="text-2xl font-bold text-white mb-4">📬 Kontak Langsung</h3>
+                        <p class="text-white/90 text-lg mb-4">Email: <span class="font-bold text-yellow-300">amardzakywenas04@gmail.com</span></p>
+                        <p class="text-white/80">Semua pesan akan langsung diterima dan dibalas dalam 24 jam!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black py-12">
+        <div class="container mx-auto px-6 text-center">
+            <div class="mb-8">
+                <h3 class="text-2xl font-bold mb-4 text-gradient">Dr. Wuzzy</h3>
+                <p class="text-gray-400 mb-4">Pioneering the Future of Space-Based Solar Power</p>
+                <div class="flex justify-center space-x-6 text-sm text-gray-500">
+                    <span>Universitas Indonesia</span>
+                    <span>•</span>
+                    <span>Quantum Energy Research</span>
+                    <span>•</span>
+                    <span>Orbital Dynamics</span>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-8">
+                <p class="text-gray-600">© 2024 Orbital Solar Panel Research Project - Advancing Human Civilization Through Space-Based Energy</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Energy Output Comparison Chart
+        const energyCtx = document.getElementById('energyChart').getContext('2d');
+        new Chart(energyCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Orbital Solar', 'Nuclear', 'Wind', 'Terrestrial Solar', 'Hydro', 'Geothermal'],
+                datasets: [{
+                    label: 'Power Density (MW/km²)',
+                    data: [2500, 1000, 2.5, 45, 10, 2],
+                    backgroundColor: [
+                        'rgba(59, 130, 246, 0.8)',
+                        'rgba(239, 68, 68, 0.8)',
+                        'rgba(34, 197, 94, 0.8)',
+                        'rgba(251, 191, 36, 0.8)',
+                        'rgba(14, 165, 233, 0.8)',
+                        'rgba(168, 85, 247, 0.8)'
+                    ],
+                    borderColor: [
+                        'rgba(59, 130, 246, 1)',
+                        'rgba(239, 68, 68, 1)',
+                        'rgba(34, 197, 94, 1)',
+                        'rgba(251, 191, 36, 1)',
+                        'rgba(14, 165, 233, 1)',
+                        'rgba(168, 85, 247, 1)'
+                    ],
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        labels: {
+                            color: 'white'
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        type: 'logarithmic',
+                        ticks: {
+                            color: 'white'
+                        },
+                        grid: {
+                            color: 'rgba(255, 255, 255, 0.1)'
+                        }
+                    },
+                    x: {
+                        ticks: {
+                            color: 'white'
+                        },
+                        grid: {
+                            color: 'rgba(255, 255, 255, 0.1)'
+                        }
+                    }
+                }
+            }
+        });
+
+        // Cost Analysis Chart
+        const costCtx = document.getElementById('costChart').getContext('2d');
+        new Chart(costCtx, {
+            type: 'line',
+            data: {
+                labels: ['2024', '2026', '2028', '2030', '2032', '2034', '2036'],
+                datasets: [
+                    {
+                        label: 'Orbital Solar',
+                        data: [null, null, 120, 80, 45, 25, 15],
+                        borderColor: 'rgba(59, 130, 246, 1)',
+                        backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                        tension: 0.4
+                    },
+                    {
+                        label: 'Nuclear',
+                        data: [95, 98, 102, 105, 108, 112, 115],
+                        borderColor: 'rgba(239, 68, 68, 1)',
+                        backgroundColor: 'rgba(239, 68, 68, 0.1)',
+                        tension: 0.4
+                    },
+                    {
+                        label: 'Wind',
+                        data: [45, 42, 40, 38, 36, 35, 34],
+                        borderColor: 'rgba(34, 197, 94, 1)',
+                        backgroundColor: 'rgba(34, 197, 94, 0.1)',
+                        tension: 0.4
+                    },
+                    {
+                        label: 'Solar (Ground)',
+                        data: [55, 48, 42, 38, 35, 33, 31],
+                        borderColor: 'rgba(251, 191, 36, 1)',
+                        backgroundColor: 'rgba(251, 191, 36, 0.1)',
+                        tension: 0.4
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        labels: {
+                            color: 'white'
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            color: 'white'
+                        },
+                        grid: {
+                            color: 'rgba(255, 255, 255, 0.1)'
+                        }
+                    },
+                    x: {
+                        ticks: {
+                            color: 'white'
+                        },
+                        grid: {
+                            color: 'rgba(255, 255, 255, 0.1)'
+                        }
+                    }
+                }
+            }
+        });
+
+        // Music Control
+        const musicToggle = document.getElementById('musicToggle');
+        const backgroundMusic = document.getElementById('backgroundMusic');
+        const musicIcon = document.getElementById('musicIcon');
+        let isPlaying = false;
+
+        // Create a simple synthesized background music
+        const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+        let oscillator, gainNode;
+
+        function createBackgroundMusic() {
+            oscillator = audioContext.createOscillator();
+            gainNode = audioContext.createGain();
+            
+            oscillator.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+            
+            oscillator.frequency.setValueAtTime(220, audioContext.currentTime);
+            gainNode.gain.setValueAtTime(0.1, audioContext.currentTime);
+            
+            oscillator.type = 'sine';
+            oscillator.start();
+            
+            // Create a simple melody pattern
+            const notes = [220, 246.94, 261.63, 293.66, 329.63, 349.23, 392, 440];
+            let noteIndex = 0;
+            
+            setInterval(() => {
+                if (isPlaying) {
+                    oscillator.frequency.setValueAtTime(notes[noteIndex], audioContext.currentTime);
+                    noteIndex = (noteIndex + 1) % notes.length;
+                }
+            }, 1000);
+        }
+
+        musicToggle.addEventListener('click', () => {
+            if (!isPlaying) {
+                if (audioContext.state === 'suspended') {
+                    audioContext.resume();
+                }
+                createBackgroundMusic();
+                isPlaying = true;
+                musicIcon.innerHTML = `<path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zM7 8a1 1 0 012 0v4a1 1 0 11-2 0V8zM12 8a1 1 0 012 0v4a1 1 0 11-2 0V8z" clip-rule="evenodd"></path>`;
+            } else {
+                if (oscillator) {
+                    oscillator.stop();
+                    oscillator = null;
+                }
+                isPlaying = false;
+                musicIcon.innerHTML = `<path fill-rule="evenodd" d="M9.383 3.076A1 1 0 0110 4v12a1 1 0 01-1.707.707L4.586 13H2a1 1 0 01-1-1V8a1 1 0 011-1h2.586l3.707-3.707a1 1 0 011.09-.217zM15.657 6.343a1 1 0 011.414 0A9.972 9.972 0 0119 12a9.972 9.972 0 01-1.929 5.657 1 1 0 11-1.414-1.414A7.971 7.971 0 0017 12a7.971 7.971 0 00-1.343-4.243 1 1 0 010-1.414z" clip-rule="evenodd"></path><path fill-rule="evenodd" d="M13.828 7.172a1 1 0 011.414 0A5.983 5.983 0 0117 12a5.983 5.983 0 01-1.758 4.828 1 1 0 11-1.414-1.414A3.987 3.987 0 0015 12a3.987 3.987 0 00-1.172-2.828 1 1 0 010-1.414z" clip-rule="evenodd"></path>`;
+            }
+        });
+
+        // Enhanced Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animationPlayState = 'running';
+                    
+                    // Add specific animation classes based on element
+                    if (entry.target.classList.contains('card-hover')) {
+                        entry.target.classList.add('fade-in-up');
+                    }
+                    if (entry.target.classList.contains('mission-phase')) {
+                        entry.target.classList.add('slide-in-left');
+                    }
+                    if (entry.target.classList.contains('text-reveal')) {
+                        entry.target.style.animationPlayState = 'running';
+                    }
+                }
+            });
+        }, observerOptions);
+
+        // Observe all animated elements
+        document.querySelectorAll('.card-hover, .mission-phase, .fade-in-up, .slide-in-left, .slide-in-right, .bounce-in, .zoom-in, .rotate-in, .text-reveal').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Timeline Interactive Controls
+        document.addEventListener('DOMContentLoaded', function() {
+            const title = document.querySelector('.typewriter');
+            if (title) {
+                title.style.animationPlayState = 'running';
+            }
+            
+            // Timeline button controls
+            const timelineButtons = document.querySelectorAll('.timeline-btn');
+            const timelinePhases = document.querySelectorAll('.timeline-phase');
+            
+            timelineButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const phaseNumber = button.getAttribute('data-phase');
+                    
+                    // Update active button
+                    timelineButtons.forEach(btn => btn.classList.remove('active'));
+                    button.classList.add('active');
+                    
+                    // Highlight corresponding phase
+                    timelinePhases.forEach(phase => {
+                        phase.classList.remove('highlight-phase');
+                        if (phase.getAttribute('data-phase') === phaseNumber) {
+                            phase.classList.add('highlight-phase');
+                            phase.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        }
+                    });
+                });
+            });
+            
+            // Animate metrics with random updates
+            function updateMetrics() {
+                const researchProgress = document.getElementById('researchProgress');
+                const fundingSecured = document.getElementById('fundingSecured');
+                const partnersCount = document.getElementById('partnersCount');
+                
+                if (researchProgress) {
+                    const progress = Math.floor(Math.random() * 5) + 70; // 70-75%
+                    researchProgress.textContent = progress + '%';
+                }
+                
+                if (fundingSecured) {
+                    const funding = (Math.random() * 0.5 + 2.0).toFixed(1); // 2.0-2.5B
+                    fundingSecured.textContent = '$' + funding + 'B';
+                }
+                
+                if (partnersCount) {
+                    const partners = Math.floor(Math.random() * 3) + 11; // 11-14
+                    partnersCount.textContent = partners;
+                }
+            }
+            
+            // Update metrics every 3 seconds
+            setInterval(updateMetrics, 3000);
+            
+            // Phase card hover effects
+            const phaseCards = document.querySelectorAll('.phase-card');
+            phaseCards.forEach(card => {
+                card.addEventListener('mouseenter', () => {
+                    card.style.transform = 'translateY(-15px) scale(1.03)';
+                });
+                
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = 'translateY(0) scale(1)';
+                });
+            });
+            
+            // Contact Form Handler
+            const contactForm = document.getElementById('contactForm');
+            const formStatus = document.getElementById('formStatus');
+            
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const name = document.getElementById('senderName').value;
+                const email = document.getElementById('senderEmail').value;
+                const category = document.getElementById('category').value;
+                const message = document.getElementById('message').value;
+                
+                // Create email content
+                const subject = `[Orbital Solar Panel] ${category} - Saran dari ${name}`;
+                const body = `Halo Dr. Wuzzy,
+
+Saya ${name} (${email}) ingin memberikan saran untuk penelitian orbital solar panel Anda.
+
+Kategori: ${category}
+
+Pesan:
+${message}
+
+---
+Dikirim melalui website penelitian orbital solar panel Dr. Wuzzy
+Waktu: ${new Date().toLocaleString('id-ID')}`;
+                
+                // Create mailto link
+                const mailtoLink = `mailto:amardzakywenas04@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+                
+                // Show loading status
+                formStatus.className = 'text-center text-lg font-bold text-yellow-300';
+                formStatus.textContent = '📧 Membuka aplikasi email Anda...';
+                formStatus.classList.remove('hidden');
+                
+                // Open email client
+                window.location.href = mailtoLink;
+                
+                // Show success message after a delay
+                setTimeout(() => {
+                    formStatus.className = 'text-center text-lg font-bold text-green-300';
+                    formStatus.textContent = '✅ Email berhasil dibuka! Silakan kirim dari aplikasi email Anda.';
+                    
+                    // Reset form
+                    contactForm.reset();
+                    
+                    // Hide status after 5 seconds
+                    setTimeout(() => {
+                        formStatus.classList.add('hidden');
+                    }, 5000);
+                }, 1000);
+            });
+            
+            // Add highlight phase animation
+            const style = document.createElement('style');
+            style.textContent = `
+                .highlight-phase {
+                    animation: phaseHighlight 2s ease-in-out;
+                }
+                
+                @keyframes phaseHighlight {
+                    0%, 100% { transform: scale(1); }
+                    50% { transform: scale(1.05); }
+                }
+                
+                .highlight-phase .phase-card {
+                    border-color: rgba(251, 191, 36, 0.8) !important;
+                    box-shadow: 0 0 40px rgba(251, 191, 36, 0.4) !important;
+                }
+            `;
+            document.head.appendChild(style);
+        });
+    </script>
+</body>
+</html>
